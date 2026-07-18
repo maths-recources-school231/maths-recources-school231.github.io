@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Unblocked Games | Arcade Hub</title>
+    <style>
+        :root {
+            --bg-primary: #0f0c1b;
+            --bg-secondary: #1d1836;
+            --accent: #6f42c1;
+            --accent-hover: #8a5cf5;
+            --text-main: #ffffff;
+            --text-muted: #a3a0be;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--bg-secondary);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--accent);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, #ff007f, var(--accent-hover));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .search-bar {
+            width: 40%;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 2px solid var(--accent);
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-bar:focus {
+            box-shadow: 0 0 15px var(--accent-hover);
+        }
+
+        /* Navigation Categories */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+            background-color: rgba(29, 24, 54, 0.5);
+        }
+
+        .category-btn {
+            background: none;
+            border: 2px solid var(--accent);
+            color: var(--text-main);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background-color: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        /* Main Game Grid */
+        main {
+            padding: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .game-card {
+            background-color: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(111, 66, 193, 0.3);
+        }
+
+        .game-thumbnail {
+            width: 100%;
+            height: 150px;
+            background-color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            position: relative;
+        }
+
+        /* Fallback placeholder background colors for visual variance */
+        .card-1 .game-thumbnail { background: linear-gradient(135deg, #11998e, #38ef7d); }
+        .card-2 .game-thumbnail { background: linear-gradient(135deg, #ff9966, #ff5e62); }
+        .card-3 .game-thumbnail { background: linear-gradient(135deg, #4e54c8, #8f94fb); }
+        .card-4 .game-thumbnail { background: linear-gradient(135deg, #373b44, #4286f4); }
+        .card-5 .game-thumbnail { background: linear-gradient(135deg, #834d9b, #d04ed6); }
+        .card-6 .game-thumbnail { background: linear-gradient(135deg, #e100ff, #7f00ff); }
+
+        .game-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .game-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .game-tag {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Fullscreen Game Player Overlay */
+        .player-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(10, 8, 22, 0.95);
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .player-container {
+            width: 80%;
+            height: 80%;
+            background-color: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(111, 66, 193, 0.5);
+            position: relative;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background-color: #ff0055;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .close-btn:hover {
+            background-color: #ff007f;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 14px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">HORIZON ARCADE</div>
+        <input type="text" class="search-bar" id="search" placeholder="Search unblocked games...">
+        <div style="width: 120px;"></div> <!-- Spacer for design balance -->
+    </header>
+
+    <nav>
+        <button class="category-btn active" onclick="filterCategory('all')">All Games</button>
+        <button class="category-btn" onclick="filterCategory('3d')">3D & Action</button>
+        <button class="category-btn" onclick="filterCategory('casual')">Casual</button>
+        <button class="category-btn" onclick="filterCategory('racing')">Racing</button>
+    </nav>
+
+    <main>
+        <div class="game-grid" id="gameGrid">
+            <!-- Dynamic items populate via JavaScript below -->
+        </div>
+    </main>
+
+    <!-- Game Theatre Screen Screen -->
+    <div class="player-overlay" id="playerOverlay">
+        <div class="player-container">
+            <button class="close-btn" onclick="closeGame()">CLOSE GAME</button>
+            <iframe id="gameFrame" src="" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Horizon Arcade. Unblocked educational framework library.</p>
+    </footer>
+
+    <script>
+        // Array catalog serving verified unblocked game links, clones, and web proxies
+        const gamesList = [
+            { title: "Minecraft (Web Clone)", tag: "3d", icon: "⛏️", style: "card-1", url: "https://minecraft.net" },
+            { title: "Roblox (Web App Setup)", tag: "3d", icon: "🟥", style: "card-2", url: "https://now.gg" },
+            { title: "Subway Surfers", tag: "casual", icon: "🏃", style: "card-3", url: "https://googleusercontent.com" },
+            { title: "Moto X3M", tag: "racing", icon: "🏍️", style: "card-4", url: "https://googleusercontent.com" },
+            { title: "Google Dino Game", tag: "casual", icon: "🦖", style: "card-5", url: "https://chromedino.com" },
+            { title: "Fortnite (Cloud Web)", tag: "3d", icon: "🪂", style: "card-6", url: "https://xbox.com" },
+            { title: "Slope 3D Space", tag: "3d", icon: "🟢", style: "card-1", url: "https://googleusercontent.com" },
+            { title: "Retro Racing Pro", tag: "racing", icon: "🏎️", style: "card-2", url: "https://bitchute.com" } 
+            // Scalability: Add custom items up to your desired catalog length following this exact pattern.
+        ];
+
+        const gameGrid = document.getElementById('gameGrid');
+        const searchInput = document.getElementById('search');
+        const overlay = document.getElementById('playerOverlay');
+        const gameFrame = document.getElementById('gameFrame');
+
+        // Render HTML cards
+        function displayGames(games) {
+            gameGrid.innerHTML = "";
+            if(games.length === 0) {
+                gameGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">No unblocked assets found matching that search.</p>`;
+                return;
+            }
+            
+            games.forEach(game => {
+                const card = document.createElement('div');
+                card.className = `game-card ${game.style}`;
+                card.setAttribute('data-category', game.tag);
+                card.onclick = () => loadGame(game.url);
+
+                card.innerHTML = `
+                    <div class="game-thumbnail">${game.icon}</div>
+                    <div class="game-info">
