@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Retro Game Space</title>
+    <style>
+        body { font-family: sans-serif; background: #121212; color: white; text-align: center; margin: 0; padding: 20px; }
+        h1 { color: #00ff88; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; max-width: 1000px; margin: 40px auto; }
+        .card { background: #222; padding: 20px; border-radius: 10px; cursor: pointer; border: 2px solid #333; transition: 0.2s; }
+        .card:hover { border-color: #00ff88; transform: translateY(-5px); }
+        .frame-container { display: none; margin-top: 20px; }
+        iframe { width: 800px; height: 600px; border: none; background: white; border-radius: 8px; }
+        button { background: #ff3366; color: white; border: none; padding: 10px 20px; font-size: 16px; border-radius: 5px; cursor: pointer; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>🎮 Unblocked Arcade</h1>
+    <p>Select a game to start playing instantly.</p>
+
+    <!-- Game Selection Screen -->
+    <div class="grid" id="game-grid">
+        <!-- Paste Game Card 1 Below -->
+        <div class="card" onclick="playGame('https://www.google.com/logos/2010/pacman10-i.html')">
+            <h3>Pacman 30th Anniversary</h3>
+        </div>
+        <!-- Paste Game Card 2 Below -->
+        <div class="card" onclick="playGame('https://geometrydash.io')">
+            <h3>Geometry Dash (Example Link)</h3>
+        </div>
+    </div>
+
+    <!-- Gameplay Screen -->
+    <div class="frame-container" id="player-view">
+        <button onclick="closeGame()">⬅️ Back to Menu</button>
+        <br>
+        <iframe id="game-frame" src=""></iframe>
+    </div>
+
+    <script>
+        function playGame(url) {
+            document.getElementById('game-grid').style.display = 'none';
+            document.getElementById('player-view').style.display = 'block';
+            document.getElementById('game-frame').src = url;
+        }
+        function closeGame() {
+            document.getElementById('game-grid').style.display = 'grid';
+            document.getElementById('player-view').style.display = 'none';
+            document.getElementById('game-frame').src = '';
+        }
+    </script>
+</body>
+</html>
